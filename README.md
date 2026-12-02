@@ -3,7 +3,9 @@
 N.I.N.A. plugin for [dimiastro.com](https://dimiastro.com), the deep-sky astrophotography session planner: bring the
 targets you planned (framing, rotation, mosaic panels) into N.I.N.A.
 
-Status: **in development** (v0.1).
+Status: **beta** (v0.1.0, tested with N.I.N.A. 3.2; rotation verified against dimiastro). Download: dimiastro.com, « My list ».
+
+Release: `./build.sh Release`, then zip `dimiastro/Dimiastro.Nina.dll` + LICENSE + README into dimiastro's `front/public/downloads/dimiastro-nina-<version>.zip` and bump `front/src/lib/ninaPlugin.ts` there.
 
 1. On dimiastro.com, account menu → API keys → create a key (shown once).
 2. In N.I.N.A., Options → Plugins → dimiastro: paste the key, “Save key” (it is checked at once).
