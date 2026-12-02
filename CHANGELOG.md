@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (in progress)
+## 0.1.0 (2026-12-02, beta)
 
 - Options > Plugins > dimiastro: server address, personal API key (stored DPAPI-encrypted for the Windows user,
   outside N.I.N.A. profiles), test connection, forget key.
