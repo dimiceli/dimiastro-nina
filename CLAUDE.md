@@ -21,6 +21,12 @@ the plugin or in dimiastro's export, never in stored data.
   together). Debug builds deploy to `%LOCALAPPDATA%\NINA\Plugins\3.0.0\dimiastro` (MSBuild target `DeployToNina`);
   N.I.N.A. must be closed while building (DLL locked) and restarted to load the new build. Logs:
   `%LOCALAPPDATA%\NINA\Logs`.
+- Tests: `./build.sh test` (xUnit, `tests/Dimiastro.Nina.Tests`: rotation, settings/DPAPI, a real API answer in
+  `Fixtures/targets.json`). N.I.N.A. ships CommunityToolkit.Mvvm and ProtectedData: compile against them, never deploy
+  them (only `Dimiastro.Nina.dll` goes to the plugin folder). `GenerateAssemblyInfo` is off: assembly attributes
+  (`InternalsVisibleTo`, platform) live in `Properties/AssemblyInfo.cs`.
+- Framing: `Framing/FramingSender.cs` mirrors N.I.N.A.'s Sky Atlas (ChangeTab, panels/overlap, `SetCoordinates` with
+  `RotationPositionAngle`); source of truth = N.I.N.A.'s `release/3.2.x` branch on GitHub (isbeorn/nina).
 - Test without hardware: N.I.N.A.'s simulated devices; dimiastro locally at http://localhost:8420 (API) or production.
 
 ## Conventions

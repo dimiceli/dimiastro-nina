@@ -1,0 +1,269 @@
+{
+    "site": {
+        "name": "Paris",
+        "latitude": 48.8566,
+        "longitude": 2.3522,
+        "timezone": "Europe/Paris",
+        "minAltitude": 30,
+        "minHours": 2,
+        "horizon": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ]
+    },
+    "targets": [
+        {
+            "id": 2,
+            "objectId": "m31",
+            "code": "M 31",
+            "name": "Galaxie d'Androm\u00e8de",
+            "type": "galaxy",
+            "typeLabel": "Galaxie",
+            "ra": 10.675,
+            "dec": 41.26667,
+            "sizeMajor": 178,
+            "sizeMinor": 63,
+            "note": null,
+            "setup": {
+                "id": 1,
+                "name": "Mon setup",
+                "telescope": "Askar FRA500",
+                "corrector": "Askar Reducer 0.7\u00d7 FRA",
+                "camera": "ZWO ASI533MC Pro",
+                "focalLength": 350,
+                "pixelSize": 3.76,
+                "sensorWidth": 3008,
+                "sensorHeight": 3008,
+                "fovWidth": 1.8513,
+                "fovHeight": 1.8513,
+                "scale": 2.216,
+                "filters": [
+                    "Optolong L-Pro",
+                    "Optolong L-eXtreme"
+                ]
+            },
+            "framing": {
+                "rotation": 30,
+                "cols": 2,
+                "rows": 1,
+                "manual": true,
+                "overlap": 0.15,
+                "centerRa": 10.675,
+                "centerDec": 41.26667,
+                "centered": true,
+                "panels": [
+                    {
+                        "name": "M 31 Panel 1",
+                        "label": "A1",
+                        "ra": 11.58154,
+                        "dec": 41.66008,
+                        "raText": "0h 46m 20s",
+                        "decText": "+41\u00b0 39' 36\""
+                    },
+                    {
+                        "name": "M 31 Panel 2",
+                        "label": "A2",
+                        "ra": 9.76846,
+                        "dec": 40.87326,
+                        "raText": "0h 39m 04s",
+                        "decText": "+40\u00b0 52' 24\""
+                    }
+                ]
+            },
+            "tonight": {
+                "usableHours": 7.8,
+                "visibleNow": false,
+                "altitudeNow": 1.72,
+                "bestTime": "2026-12-02T20:50:00+01:00",
+                "transit": "2026-12-02T20:48:06+01:00"
+            },
+            "season": {
+                "status": "now",
+                "currentUntil": "2027-02-10",
+                "nextFrom": null,
+                "bestDate": "2027-10-20",
+                "bestHours": 9.8,
+                "periods": [
+                    {
+                        "from": "2026-07-22",
+                        "to": "2027-02-10",
+                        "peakDate": "2026-10-21",
+                        "peakHours": 9.8
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "objectId": "ngc7000",
+            "code": "NGC 7000",
+            "name": "N\u00e9buleuse North America",
+            "type": "emission",
+            "typeLabel": "N\u00e9buleuse en \u00e9mission",
+            "ra": 314.825,
+            "dec": 44.51667,
+            "sizeMajor": 120,
+            "sizeMinor": 100,
+            "note": null,
+            "setup": {
+                "id": 1,
+                "name": "Mon setup",
+                "telescope": "Askar FRA500",
+                "corrector": "Askar Reducer 0.7\u00d7 FRA",
+                "camera": "ZWO ASI533MC Pro",
+                "focalLength": 350,
+                "pixelSize": 3.76,
+                "sensorWidth": 3008,
+                "sensorHeight": 3008,
+                "fovWidth": 1.8513,
+                "fovHeight": 1.8513,
+                "scale": 2.216,
+                "filters": [
+                    "Optolong L-Pro",
+                    "Optolong L-eXtreme"
+                ]
+            },
+            "framing": {
+                "rotation": 0,
+                "cols": 1,
+                "rows": 2,
+                "manual": false,
+                "overlap": 0.15,
+                "centerRa": 314.825,
+                "centerDec": 44.51667,
+                "centered": true,
+                "panels": [
+                    {
+                        "name": "NGC 7000 Panel 1",
+                        "label": "A1",
+                        "ra": 314.825,
+                        "dec": 45.30348,
+                        "raText": "20h 59m 18s",
+                        "decText": "+45\u00b0 18' 13\""
+                    },
+                    {
+                        "name": "NGC 7000 Panel 2",
+                        "label": "B1",
+                        "ra": 314.825,
+                        "dec": 43.72986,
+                        "raText": "20h 59m 18s",
+                        "decText": "+43\u00b0 43' 47\""
+                    }
+                ]
+            },
+            "tonight": {
+                "usableHours": 4.3,
+                "visibleNow": false,
+                "altitudeNow": 23.78,
+                "bestTime": "2026-12-02T19:00:00+01:00",
+                "transit": "2026-12-02T17:04:48+01:00"
+            },
+            "season": {
+                "status": "now",
+                "currentUntil": "2027-01-06",
+                "nextFrom": null,
+                "bestDate": "2027-09-15",
+                "bestHours": 7.5,
+                "periods": [
+                    {
+                        "from": "2026-07-15",
+                        "to": "2027-01-06",
+                        "peakDate": "2026-09-16",
+                        "peakHours": 7.5
+                    },
+                    {
+                        "from": "2027-04-21",
+                        "to": "2027-05-26",
+                        "peakDate": "2027-05-19",
+                        "peakHours": 2.5
+                    },
+                    {
+                        "from": "2027-06-16",
+                        "to": "2027-06-23",
+                        "peakDate": "2027-06-16",
+                        "peakHours": 4.3
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4,
+            "objectId": "m42",
+            "code": "M 42",
+            "name": "Grande n\u00e9buleuse d'Orion",
+            "type": "emission",
+            "typeLabel": "N\u00e9buleuse en \u00e9mission",
+            "ra": 83.85,
+            "dec": -5.45,
+            "sizeMajor": 85,
+            "sizeMinor": 60,
+            "note": null,
+            "setup": {
+                "id": 1,
+                "name": "Mon setup",
+                "telescope": "Askar FRA500",
+                "corrector": "Askar Reducer 0.7\u00d7 FRA",
+                "camera": "ZWO ASI533MC Pro",
+                "focalLength": 350,
+                "pixelSize": 3.76,
+                "sensorWidth": 3008,
+                "sensorHeight": 3008,
+                "fovWidth": 1.8513,
+                "fovHeight": 1.8513,
+                "scale": 2.216,
+                "filters": [
+                    "Optolong L-Pro",
+                    "Optolong L-eXtreme"
+                ]
+            },
+            "framing": {
+                "rotation": 90,
+                "cols": 1,
+                "rows": 1,
+                "manual": false,
+                "overlap": 0.15,
+                "centerRa": 83.85,
+                "centerDec": -5.45,
+                "centered": true,
+                "panels": [
+                    {
+                        "name": "M 42",
+                        "label": "A1",
+                        "ra": 83.85,
+                        "dec": -5.45,
+                        "raText": "5h 35m 24s",
+                        "decText": "-05\u00b0 27' 00\""
+                    }
+                ]
+            },
+            "tonight": {
+                "usableHours": 3.8,
+                "visibleNow": false,
+                "altitudeNow": -26.74,
+                "bestTime": "2026-12-03T01:40:00+01:00",
+                "transit": "2026-12-03T01:39:51+01:00"
+            },
+            "season": {
+                "status": "now",
+                "currentUntil": "2027-02-17",
+                "nextFrom": null,
+                "bestDate": "2026-12-16",
+                "bestHours": 4,
+                "periods": [
+                    {
+                        "from": "2026-10-14",
+                        "to": "2027-02-17",
+                        "peakDate": "2026-12-16",
+                        "peakHours": 4
+                    }
+                ]
+            }
+        }
+    ]
+}
