@@ -4,12 +4,38 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!--  Options > Plugins > dimiastro. Key = AssemblyTitle + "_Options"; DataContext = DimiastroPlugin  -->
     <DataTemplate x:Key="dimiastro_Options">
-        <StackPanel Margin="5" Orientation="Vertical">
-            <TextBlock Margin="0,0,0,5" Text="Connect N.I.N.A. to your dimiastro.com account (coming next)." />
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Width="120" Text="Server" />
-                <TextBlock Text="{Binding ServerUrl}" />
+        <Grid Margin="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140" />
+                <ColumnDefinition Width="*" MaxWidth="460" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.ColumnSpan="3" Margin="0,0,0,10" TextWrapping="Wrap"
+                Text="Connect N.I.N.A. to your dimiastro.com account with a personal API key (dimiastro.com, account menu, API keys). The key is stored encrypted for your Windows user, outside N.I.N.A. profiles." />
+
+            <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="Server" />
+            <TextBox Grid.Row="1" Grid.Column="1" Margin="0,2" Text="{Binding ServerUrl, UpdateSourceTrigger=LostFocus}" />
+
+            <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="Saved key" />
+            <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,2" Orientation="Horizontal">
+                <TextBlock VerticalAlignment="Center" FontFamily="Consolas" Text="{Binding SavedKey}" />
+                <Button Margin="10,0,0,0" Padding="8,2" Command="{Binding TestCommand}" Content="Test connection" />
+                <Button Margin="5,0,0,0" Padding="8,2" Command="{Binding ForgetKeyCommand}" Content="Forget key" />
             </StackPanel>
-        </StackPanel>
+
+            <TextBlock Grid.Row="3" VerticalAlignment="Center" Text="New key" />
+            <TextBox Grid.Row="3" Grid.Column="1" Margin="0,2" FontFamily="Consolas" Text="{Binding KeyInput, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Grid.Row="3" Grid.Column="2" Margin="5,2,0,2" Padding="8,2" Command="{Binding SaveKeyCommand}" Content="Save key" />
+
+            <TextBlock Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0" TextWrapping="Wrap" Text="{Binding Status}" />
+        </Grid>
     </DataTemplate>
 </ResourceDictionary>

@@ -17,12 +17,15 @@
   <ItemGroup>
     <!-- same version as the N.I.N.A. it is tested with (Help > About); N.I.N.A. provides these assemblies at runtime -->
     <PackageReference Include="NINA.Plugin" Version="3.2.0.9001" />
+    <!-- the API key is stored encrypted for the Windows user (DPAPI); N.I.N.A. ships this assembly (compile only) -->
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" ExcludeAssets="runtime" />
   </ItemGroup>
   <!-- Debug builds go straight into N.I.N.A.'s plugin folder: restart N.I.N.A. to load them (it locks the DLL while running) -->
   <Target Name="DeployToNina" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug' And '$(OS)' == 'Windows_NT'">
     <PropertyGroup>
       <NinaPluginDir>$(LOCALAPPDATA)\NINA\Plugins\3.0.0\dimiastro</NinaPluginDir>
     </PropertyGroup>
+    <!-- our DLL only: everything else (NINA.*, CommunityToolkit.Mvvm, ProtectedData) ships with N.I.N.A. -->
     <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).pdb" DestinationFolder="$(NinaPluginDir)" Retries="0" />
     <Message Importance="high" Text="Deployed to $(NinaPluginDir) (restart N.I.N.A.)" />
   </Target>

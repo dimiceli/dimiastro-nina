@@ -28,3 +28,7 @@ using System.Runtime.InteropServices;
 Connect with a personal API key (dimiastro.com, account menu, API keys), pick a target and send it to the framing assistant with its center, rotation and mosaic panels. Your own sequence templates do the rest.")]
 
 [assembly: ComVisible(false)]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Dimiastro.Nina.Tests")]
+// GenerateAssemblyInfo is off (plugin template), so the platform attributes of net8.0-windows are declared here
+[assembly: System.Runtime.Versioning.TargetPlatform("Windows7.0")]
+[assembly: System.Runtime.Versioning.SupportedOSPlatform("Windows7.0")]
