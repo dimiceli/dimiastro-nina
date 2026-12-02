@@ -8,4 +8,6 @@
   N.I.N.A. profile (focal length, pixel size) differs from the dimiastro setup or has no focal length.
 - The framing uses the dimiastro setup's focal length, pixel size and sensor size (framing assistant only: the
   N.I.N.A. profile is never changed).
-- "Frame": opens the target in the framing assistant with its center, rotation (to be confirmed) and mosaic.
+- "Frame": opens the target in the framing assistant with its center, rotation (checked against dimiastro) and mosaic.
+- Robustness: errors never escape into N.I.N.A., loads always run on the UI thread, the profile warnings follow profile
+  changes, plain http only to this computer (the key never travels in clear text), settings write failures reported.

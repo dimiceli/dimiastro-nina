@@ -64,6 +64,18 @@ public sealed class PluginSettings {
         return true;
     }
 
+    /// <summary>
+    /// A server the key may be sent to: https anywhere, plain http only to this computer (a local dimiastro for
+    /// testing). Anything else would send the key in clear text.
+    /// </summary>
+    public static bool IsAllowedServer(string? url, out Uri? uri) {
+        uri = null;
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var parsed) || !string.IsNullOrEmpty(parsed.UserInfo)) return false;
+        var ok = parsed.Scheme == Uri.UriSchemeHttps || (parsed.Scheme == Uri.UriSchemeHttp && parsed.IsLoopback);
+        if (ok) uri = parsed;
+        return ok;
+    }
+
     /// <summary>"dimi_…a1b2": enough to recognise a key, never enough to use it.</summary>
     public static string Mask(string key) => key.Length > 9 ? $"{key[..5]}…{key[^4..]}" : "…";
 }

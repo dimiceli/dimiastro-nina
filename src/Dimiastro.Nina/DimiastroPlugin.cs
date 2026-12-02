@@ -18,6 +18,7 @@ namespace Dimiastro.Nina;
 [Export(typeof(IPluginManifest))]
 public class DimiastroPlugin : PluginBase, INotifyPropertyChanged {
     private readonly AccountState account = AccountState.Instance;
+    private const string SaveFailed = "The settings could not be saved (see the N.I.N.A. log).";
     private string keyInput = string.Empty;
     private string status = string.Empty;
     private bool busy;
@@ -35,12 +36,13 @@ public class DimiastroPlugin : PluginBase, INotifyPropertyChanged {
         set {
             var url = (value ?? string.Empty).Trim().TrimEnd('/');
             if (url.Length == 0) url = PluginSettings.DefaultServerUrl;
-            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp)) {
-                Status = "The server address must start with https:// (or http:// for a local test).";
+            if (!PluginSettings.IsAllowedServer(url, out _)) {
+                Status = "The server address must start with https:// (http:// only for a dimiastro running on this computer).";
+                RaisePropertyChanged();
                 return;
             }
             account.Settings.ServerUrl = url;
-            account.SaveSettings();
+            if (!account.SaveSettings()) Status = SaveFailed;
             RaisePropertyChanged();
         }
     }
@@ -82,7 +84,10 @@ public class DimiastroPlugin : PluginBase, INotifyPropertyChanged {
             return;
         }
         account.Settings.SetApiKey(key);
-        account.SaveSettings();
+        if (!account.SaveSettings()) {
+            Status = SaveFailed;
+            return;
+        }
         KeyInput = string.Empty;
         RaisePropertyChanged(nameof(SavedKey));
         RefreshCommands();
@@ -92,7 +97,7 @@ public class DimiastroPlugin : PluginBase, INotifyPropertyChanged {
     private async Task Test() {
         var client = account.CreateClient();
         if (client is null) {
-            Status = "No key saved.";
+            Status = account.HasKey ? "The saved key cannot be read on this Windows account, or the server address is not allowed: paste the key again." : "No key saved.";
             return;
         }
         busy = true;
@@ -105,6 +110,10 @@ public class DimiastroPlugin : PluginBase, INotifyPropertyChanged {
         } catch (DimiastroApiException e) {
             account.SetAccount(null);
             Status = e.Message;
+        } catch (Exception e) {
+            NINA.Core.Utility.Logger.Error(e);
+            account.SetAccount(null);
+            Status = $"Unexpected error: {e.Message}";
         } finally {
             busy = false;
             RefreshCommands();
@@ -113,9 +122,13 @@ public class DimiastroPlugin : PluginBase, INotifyPropertyChanged {
 
     private void ForgetKey() {
         account.Settings.SetApiKey(null);
-        account.SaveSettings();
+        var saved = account.SaveSettings();
         RaisePropertyChanged(nameof(SavedKey));
         RefreshCommands();
+        if (!saved) {
+            Status = SaveFailed;
+            return;
+        }
         Status = "Key removed from this computer. Revoke it on dimiastro.com too if it should no longer work anywhere.";
     }
 

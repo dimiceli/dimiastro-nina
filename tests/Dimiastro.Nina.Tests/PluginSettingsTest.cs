@@ -17,6 +17,21 @@ public class PluginSettingsTest {
         Assert.False(PluginSettings.LooksLikeApiKey("as_" + new string('a', 50)));
     }
 
+    [Theory]
+    [InlineData("https://dimiastro.com", true)]
+    [InlineData("https://staging.example.org:8443", true)]
+    [InlineData("http://localhost:8420", true)]
+    [InlineData("http://127.0.0.1:8420", true)]
+    [InlineData("http://dimiastro.com", false)]
+    [InlineData("http://192.168.1.10:8420", false)]
+    [InlineData("https://user:pass@dimiastro.com", false)]
+    [InlineData("ftp://dimiastro.com", false)]
+    [InlineData("dimiastro.com", false)]
+    [InlineData("", false)]
+    public void TheKeyNeverTravelsInClearTextOffThisComputer(string url, bool allowed) {
+        Assert.Equal(allowed, PluginSettings.IsAllowedServer(url, out _));
+    }
+
     [Fact]
     public void MasksAKey() {
         Assert.Equal("dimi_…cdef", PluginSettings.Mask(Key));

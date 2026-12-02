@@ -13,6 +13,23 @@ Release: `./build.sh Release`, then zip `dimiastro/Dimiastro.Nina.dll` + LICENSE
 4. **Frame** opens a target in the framing assistant with its center, rotation and mosaic panels; then use your own
    sequence templates (“Add target to sequence”).
 
+## Privacy
+
+The plugin talks to one server only, dimiastro.com (or the address set in its options; plain `http://` is accepted for
+this computer only). It sends your API key (`Authorization: Bearer`) and reads your target list and account name; it sends
+nothing about your equipment, images or sessions, and has no telemetry. The key is stored encrypted for your Windows
+user (DPAPI) in `%LOCALAPPDATA%\NINA\dimiastro\settings.json`, never in N.I.N.A. profiles or logs. Revoke a key at any
+time on dimiastro.com (account menu, API keys).
+
+What the plugin changes in N.I.N.A.: only the framing assistant's working values when you click “Frame” (target,
+rotation, mosaic, overlap, field of view, sensor size, focal length and pixel size used for the frame). The profile's
+telescope and camera settings are never modified.
+
+## AI-assisted development
+
+This plugin was written with the help of an AI coding assistant (Anthropic's Claude). The maintainer has reviewed,
+built and tested it in N.I.N.A., and is responsible for it.
+
 ## Build
 
 Windows with the .NET 8 SDK and N.I.N.A. 3.2 installed.

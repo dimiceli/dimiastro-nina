@@ -16,8 +16,8 @@ namespace Dimiastro.Nina.Framing;
 ///
 /// The frame size comes from the dimiastro setup the target was framed with: focal length, pixel size and sensor size
 /// are set on the assistant (its working values: FocalLength and CameraPixelSize are never written back to the profile,
-/// CameraWidth/Height live in the framing assistant's own settings and are replaced when a camera connects). The
-/// N.I.N.A. profile's telescope and camera stay untouched.
+/// CameraWidth/Height and FieldOfView are the framing assistant's own settings, replaced when a camera connects). The
+/// profile's telescope and camera settings stay untouched.
 /// </summary>
 public sealed class FramingSender(IFramingAssistantVM framing, IApplicationMediator application, IProfileService profiles) {
     /// <summary>The sky image must cover the whole mosaic, with some margin around it.</summary>
