@@ -1,0 +1,15 @@
+<ResourceDictionary
+    x:Class="Dimiastro.Nina.Options"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--  Options > Plugins > dimiastro. Key = AssemblyTitle + "_Options"; DataContext = DimiastroPlugin  -->
+    <DataTemplate x:Key="dimiastro_Options">
+        <StackPanel Margin="5" Orientation="Vertical">
+            <TextBlock Margin="0,0,0,5" Text="Connect N.I.N.A. to your dimiastro.com account (coming next)." />
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Width="120" Text="Server" />
+                <TextBlock Text="{Binding ServerUrl}" />
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>
