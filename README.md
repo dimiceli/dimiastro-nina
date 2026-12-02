@@ -27,8 +27,7 @@ telescope and camera settings are never modified.
 
 ## AI-assisted development
 
-This plugin was written with the help of an AI coding assistant (Anthropic's Claude). The maintainer has reviewed,
-built and tested it in N.I.N.A., and is responsible for it.
+This plugin was written with an AI coding assistant (Anthropic's Claude) and tried by the maintainer in N.I.N.A. 3.2.
 
 ## Build
 
