@@ -107,7 +107,9 @@ public class TargetsDockable : DockableVM {
         if (item is null) return;
         try {
             Logger.Info($"dimiastro: framing {item.Target.Code} (rotation {item.Target.Framing.Rotation}°, {item.Target.Framing.Cols}x{item.Target.Framing.Rows})");
-            await sender.SendAsync(item.Target);
+            if (await sender.SendAsync(item.Target) && item.Target.Setup is { } setup) {
+                Notification.ShowInformation($"dimiastro: {item.Target.Code} framed with “{setup.Name}” ({setup.FocalLength:0} mm, {setup.PixelSize:0.##} µm, {setup.SensorWidth}×{setup.SensorHeight} px). Your N.I.N.A. profile is unchanged.");
+            }
         } catch (Exception e) {
             Logger.Error(e);
             Notification.ShowError($"dimiastro: could not open {item.Target.Code} in the framing assistant ({e.Message}).");

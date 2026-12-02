@@ -4,6 +4,8 @@
 
 - Options > Plugins > dimiastro: server address, personal API key (stored DPAPI-encrypted for the Windows user,
   outside N.I.N.A. profiles), test connection, forget key.
-- "dimiastro" panel: the account's targets (tonight first), usable hours, mosaic, rotation and setup; warning when the
-  N.I.N.A. profile (focal length, pixel size) differs from the dimiastro setup.
+- "dimiastro" panel: the account's targets (tonight first), usable hours, mosaic, rotation and setup; note when the
+  N.I.N.A. profile (focal length, pixel size) differs from the dimiastro setup or has no focal length.
+- The framing uses the dimiastro setup's focal length, pixel size and sensor size (framing assistant only: the
+  N.I.N.A. profile is never changed).
 - "Frame": opens the target in the framing assistant with its center, rotation (to be confirmed) and mosaic.
