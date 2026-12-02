@@ -21,7 +21,7 @@
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" ExcludeAssets="runtime" />
   </ItemGroup>
   <!-- Debug builds go straight into N.I.N.A.'s plugin folder: restart N.I.N.A. to load them (it locks the DLL while running) -->
-  <Target Name="DeployToNina" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug' And '$(OS)' == 'Windows_NT'">
+  <Target Name="DeployToNina" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug' And '$(OS)' == 'Windows_NT' And '$(SkipNinaDeploy)' != 'true'">
     <PropertyGroup>
       <NinaPluginDir>$(LOCALAPPDATA)\NINA\Plugins\3.0.0\dimiastro</NinaPluginDir>
     </PropertyGroup>

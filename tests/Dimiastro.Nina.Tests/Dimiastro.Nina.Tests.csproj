@@ -14,7 +14,8 @@
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Dimiastro.Nina\Dimiastro.Nina.csproj" />
+    <!-- never deploy to N.I.N.A. from a test run (N.I.N.A. may be open and lock the DLL) -->
+    <ProjectReference Include="..\..\src\Dimiastro.Nina\Dimiastro.Nina.csproj" AdditionalProperties="SkipNinaDeploy=true" />
     <None Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
