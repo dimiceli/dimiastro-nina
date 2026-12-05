@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  # NINA.Plugin is pinned to the N.I.N.A. version the plugin is tested with: bumped by hand, together
+  - package-ecosystem: nuget
+    directories: [/src/Dimiastro.Nina, /tests/Dimiastro.Nina.Tests]
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: NINA.Plugin
+      - dependency-name: System.Security.Cryptography.ProtectedData
+        update-types: [version-update:semver-major]
