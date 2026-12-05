@@ -18,6 +18,8 @@ public sealed class PluginSettings {
     public string ServerUrl { get; set; } = DefaultServerUrl;
     /// <summary>The key, DPAPI-encrypted, base64.</summary>
     public string? ProtectedApiKey { get; set; }
+    /// <summary>The sequence template chosen last, offered first next time.</summary>
+    public string? LastTemplatePath { get; set; }
 
     internal static string DefaultPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NINA", "dimiastro", "settings.json");
 

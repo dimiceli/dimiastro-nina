@@ -1,17 +1,22 @@
 using Dimiastro.Nina.Account;
 using Dimiastro.Nina.Api;
 using Dimiastro.Nina.Framing;
+using Dimiastro.Nina.Sequencing;
 using CommunityToolkit.Mvvm.Input;
+using RelayCommand = CommunityToolkit.Mvvm.Input.RelayCommand;
 using NINA.Core.Utility;
+using NINA.Core.MyMessageBox;
 using NINA.Core.Utility.Notification;
 using NINA.Equipment.Interfaces.ViewModel;
 using NINA.Profile.Interfaces;
+using NINA.Sequencer.Interfaces.Mediator;
 using NINA.WPF.Base.Interfaces.Mediator;
 using NINA.WPF.Base.Interfaces.ViewModel;
 using NINA.WPF.Base.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -22,12 +27,18 @@ namespace Dimiastro.Nina.Dockables;
 
 /// <summary>
 /// The "dimiastro" panel (Imaging tab; also listed in the Framing tab): the account's targets, tonight first, each with
-/// a button that opens it in the framing assistant (center, rotation, mosaic).
+/// a button that opens it in the framing assistant (center, rotation, mosaic), and one that pours it into a sequence
+/// template of the user's, opened in the advanced sequencer (for a mosaic, the user picks the panel of each target).
 /// </summary>
 [Export(typeof(IDockableVM))]
 public class TargetsDockable : DockableVM {
     private readonly AccountState account = AccountState.Instance;
     private readonly FramingSender sender;
+    private readonly SequencerBridge sequencer;
+    /// <summary>The target being poured into a sequence template, and the template once read.</summary>
+    private Target? planTarget;
+    private SequencePlan? plan;
+    private string planMessage = string.Empty;
     private CancellationTokenSource? loading;
     /// <summary>The last list received, kept to re-check the profile warnings when the N.I.N.A. profile changes.</summary>
     private IReadOnlyList<Target> lastTargets = [];
@@ -36,7 +47,7 @@ public class TargetsDockable : DockableVM {
     private bool isLoading;
 
     [ImportingConstructor]
-    public TargetsDockable(IProfileService profileService, IFramingAssistantVM framingAssistant, IApplicationMediator applicationMediator) : base(profileService) {
+    public TargetsDockable(IProfileService profileService, IFramingAssistantVM framingAssistant, IApplicationMediator applicationMediator, ISequenceMediator sequenceMediator) : base(profileService) {
         Title = "dimiastro";
         var dict = new ResourceDictionary {
             Source = new Uri("Dimiastro.Nina;component/Dockables/TargetsDockableTemplates.xaml", UriKind.RelativeOrAbsolute)
@@ -45,8 +56,13 @@ public class TargetsDockable : DockableVM {
         ImageGeometry.Freeze();
 
         sender = new FramingSender(framingAssistant, applicationMediator, profileService);
+        sequencer = new SequencerBridge(sequenceMediator, applicationMediator, profileService);
         RefreshCommand = new AsyncRelayCommand(Refresh, () => !IsLoading);
         FrameCommand = new AsyncRelayCommand<TargetItem>(Frame);
+        SequenceCommand = new RelayCommand<TargetItem>(StartPlan);
+        ChooseTemplateCommand = new RelayCommand(ChooseTemplate, () => planTarget is not null);
+        OpenSequenceCommand = new RelayCommand(OpenSequence, () => Plan?.CanOpen == true);
+        CancelPlanCommand = new RelayCommand(CancelPlan);
         // MEF may build this panel off the UI thread: every load starts (and so resumes) on the UI thread
         account.Changed += (_, _) => OnUi(() => _ = Refresh());
         profileService.ProfileChanged += (_, _) => OnUi(ShowTargets);
@@ -82,6 +98,10 @@ public class TargetsDockable : DockableVM {
 
     public AsyncRelayCommand RefreshCommand { get; }
     public AsyncRelayCommand<TargetItem> FrameCommand { get; }
+    public RelayCommand<TargetItem> SequenceCommand { get; }
+    public RelayCommand ChooseTemplateCommand { get; }
+    public RelayCommand OpenSequenceCommand { get; }
+    public RelayCommand CancelPlanCommand { get; }
 
     private async Task Refresh() {
         var client = account.CreateClient();
@@ -130,7 +150,7 @@ public class TargetsDockable : DockableVM {
     private void ShowTargets() {
         Targets.Clear();
         foreach (var t in lastTargets) {
-            Targets.Add(new TargetItem(t, FrameCommand, sender.ProfileMismatch(t.Setup)));
+            Targets.Add(new TargetItem(t, FrameCommand, SequenceCommand, sender.ProfileMismatch(t.Setup)));
         }
     }
 
@@ -146,4 +166,104 @@ public class TargetsDockable : DockableVM {
             Notification.ShowError($"dimiastro: could not open {item.Target.Code} in the framing assistant ({e.Message}).");
         }
     }
+
+    // ---- sequence template ----
+
+    public bool IsPlanning => planTarget is not null;
+
+    public string PlanTitle => planTarget is null ? string.Empty : $"Sequence for {FramingSender.DisplayName(planTarget)}";
+
+    public SequencePlan? Plan {
+        get => plan;
+        private set {
+            plan = value;
+            RaisePropertyChanged();
+            RaisePropertyChanged(nameof(HasPlan));
+            OpenSequenceCommand.NotifyCanExecuteChanged();
+        }
+    }
+
+    public bool HasPlan => plan is not null;
+
+    public string PlanMessage {
+        get => planMessage;
+        private set { planMessage = value; RaisePropertyChanged(); RaisePropertyChanged(nameof(HasPlanMessage)); }
+    }
+
+    public bool HasPlanMessage => planMessage.Length > 0;
+
+    private void SetPlanTarget(Target? target) {
+        planTarget = target;
+        Plan = null;
+        PlanMessage = string.Empty;
+        RaisePropertyChanged(nameof(IsPlanning));
+        RaisePropertyChanged(nameof(PlanTitle));
+        ChooseTemplateCommand.NotifyCanExecuteChanged();
+    }
+
+    private void StartPlan(TargetItem? item) {
+        if (item is null) return;
+        SetPlanTarget(item.Target);
+        var last = account.Settings.LastTemplatePath;
+        if (last is not null && File.Exists(last)) LoadTemplate(last);
+        else ChooseTemplate();
+    }
+
+    private void ChooseTemplate() {
+        if (planTarget is null) return;
+        var last = account.Settings.LastTemplatePath;
+        var dialog = new Microsoft.Win32.OpenFileDialog {
+            Title = "Sequence template for dimiastro",
+            Filter = "N.I.N.A. sequence or target template|*.json",
+            DefaultExt = "json",
+            Multiselect = false,
+        };
+        var folder = last is not null && Directory.Exists(Path.GetDirectoryName(last)) ? Path.GetDirectoryName(last) : sequencer.TemplatesFolder();
+        if (folder is not null) dialog.InitialDirectory = Path.GetFullPath(folder);
+        if (dialog.ShowDialog() == true) LoadTemplate(dialog.FileName);
+    }
+
+    private void LoadTemplate(string path) {
+        if (planTarget is null) return;
+        try {
+            Plan = new SequencePlan(planTarget, sequencer.Load(path));
+            PlanMessage = string.Empty;
+            account.Settings.LastTemplatePath = path;
+            if (!account.SaveSettings()) Logger.Warning("dimiastro: the template choice could not be saved");
+        } catch (SequencerBridge.UnavailableException e) {
+            Plan = null;
+            PlanMessage = e.Message;
+        } catch (Exception e) {
+            Logger.Error(e);
+            Plan = null;
+            PlanMessage = $"“{Path.GetFileName(path)}” could not be read as a N.I.N.A. sequence ({e.Message}).";
+        }
+    }
+
+    private void OpenSequence() {
+        var current = Plan;
+        if (current is null) return;
+        try {
+            if (sequencer.IsRunning) {
+                PlanMessage = "A sequence is running: stop it before opening another one.";
+                return;
+            }
+            if (sequencer.HasCurrentSequence() && MyMessageBox.Show(
+                    $"Replace the advanced sequence with “{current.TemplateFile}” for {current.Target.Code}? Unsaved changes to the current sequence will be lost.",
+                    "dimiastro", MessageBoxButton.YesNo, MessageBoxResult.No) != MessageBoxResult.Yes) {
+                return;
+            }
+            Logger.Info($"dimiastro: {current.Target.Code} into the sequence template {current.TemplateFile} ({current.Slots.Count} targets)");
+            sequencer.Open(current.Template, current.Fills(), $"{current.Target.Code} · {Path.GetFileNameWithoutExtension(current.Template.Path)}");
+            SetPlanTarget(null);
+            Notification.ShowInformation($"dimiastro: {current.Target.Code} is in the advanced sequencer. Check it, then save it with “Save as”.");
+        } catch (SequencerBridge.UnavailableException e) {
+            PlanMessage = e.Message;
+        } catch (Exception e) {
+            Logger.Error(e);
+            PlanMessage = $"The sequence could not be opened ({e.Message}).";
+        }
+    }
+
+    private void CancelPlan() => SetPlanTarget(null);
 }

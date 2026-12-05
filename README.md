@@ -3,7 +3,7 @@
 N.I.N.A. plugin for [dimiastro.com](https://dimiastro.com), the deep-sky astrophotography session planner: bring the
 targets you planned (framing, rotation, mosaic panels) into N.I.N.A.
 
-Status: **beta** (v0.1.0, tested with N.I.N.A. 3.2; rotation verified against dimiastro). Download: dimiastro.com, « My list ».
+Version 0.2.0, tested with N.I.N.A. 3.2 (rotation verified against dimiastro). Download: dimiastro.com, « My list ».
 
 Release: `./build.sh Release`, then zip `dimiastro/Dimiastro.Nina.dll` + LICENSE + README into dimiastro's `front/public/downloads/dimiastro-nina-<version>.zip` and bump `front/src/lib/ninaPlugin.ts` there.
 
@@ -12,6 +12,9 @@ Release: `./build.sh Release`, then zip `dimiastro/Dimiastro.Nina.dll` + LICENSE
 3. Open the **dimiastro** panel (Imaging tab, or the panel list of the Framing tab): your list, tonight first.
 4. **Frame** opens a target in the framing assistant with its center, rotation and mosaic panels; then use your own
    sequence templates (“Add target to sequence”).
+5. Or **Sequence…**: choose one of your advanced sequence templates (JSON). Every target of the template gets the
+   target's center and rotation; for a mosaic, choose the panel each target of the template images. **Open in
+   sequencer** replaces the advanced sequence (asked first if it is not empty); save it with “Save as”.
 
 ## Privacy
 
@@ -21,8 +24,9 @@ nothing about your equipment, images or sessions, and has no telemetry. The key 
 user (DPAPI) in `%LOCALAPPDATA%\NINA\dimiastro\settings.json`, never in N.I.N.A. profiles or logs. Revoke a key at any
 time on dimiastro.com (account menu, API keys).
 
-What the plugin changes in N.I.N.A.: only the framing assistant's working values when you click “Frame” (target,
-rotation, mosaic, overlap, field of view, sensor size, focal length and pixel size used for the frame). The profile's
+What the plugin changes in N.I.N.A.: the framing assistant's working values when you click “Frame” (target,
+rotation, mosaic, overlap, field of view, sensor size, focal length and pixel size used for the frame), and the
+advanced sequence when you click “Open in sequencer” (template files are only read). The profile's
 telescope and camera settings are never modified.
 
 ## AI-assisted development
