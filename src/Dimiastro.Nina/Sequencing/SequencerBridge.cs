@@ -35,8 +35,8 @@ public sealed class SequencerBridge(ISequenceMediator sequence, IApplicationMedi
 
     private ISequenceNavigationVM Navigation {
         get {
-            var field = sequence.GetType().GetField("sequenceNavigation", BindingFlags.Instance | BindingFlags.NonPublic);
-            if (field?.GetValue(sequence) is not ISequenceNavigationVM navigation) {
+            var navigationField = sequence.GetType().GetField("sequenceNavigation", BindingFlags.Instance | BindingFlags.NonPublic);
+            if (navigationField?.GetValue(sequence) is not ISequenceNavigationVM navigation) {
                 throw new UnavailableException("This version of N.I.N.A. does not let the plugin read sequence templates. Use the framing assistant instead.");
             }
             if (!navigation.Initialized) {

@@ -10,7 +10,8 @@
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <Nullable>enable</Nullable>
-    <LangVersion>latest</LangVersion>
+    <!-- C# 12 = .NET 8 (global.json pins the SDK): newer compilers change meanings, e.g. `field` in accessors -->
+    <LangVersion>12</LangVersion>
     <!-- N.I.N.A.'s own dependencies target .NET Framework; N.I.N.A. loads them itself -->
     <NoWarn>$(NoWarn);NU1701</NoWarn>
   </PropertyGroup>
