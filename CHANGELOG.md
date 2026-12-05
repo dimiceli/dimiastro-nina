@@ -11,6 +11,7 @@ versions follow [Semantic Versioning](https://semver.org/) (N.I.N.A. reads them 
 
 - Source code, releases and changelog now live on GitHub (github.com/dimiceli/dimiastro-nina); screenshots added to
   the plugin description. No functional change.
+- Build pinned to the .NET 8 SDK and C# 12, so a newer compiler cannot change what the code means.
 
 ## [0.2.0] - 2026-12-05
 
