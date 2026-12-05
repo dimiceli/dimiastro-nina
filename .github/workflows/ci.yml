@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Format, build, test
+    # N.I.N.A. plugins are WPF: Windows only
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore
+        run: dotnet restore tests/Dimiastro.Nina.Tests
+      - name: Check formatting
+        run: |
+          dotnet format whitespace src/Dimiastro.Nina/Dimiastro.Nina.csproj --verify-no-changes
+          dotnet format whitespace tests/Dimiastro.Nina.Tests/Dimiastro.Nina.Tests.csproj --verify-no-changes
+      # CI=true (set by GitHub Actions) turns warnings into errors, see Directory.Build.props
+      - name: Build
+        run: dotnet build tests/Dimiastro.Nina.Tests -c Release --no-restore -p:SkipNinaDeploy=true
+      - name: Test
+        run: dotnet test tests/Dimiastro.Nina.Tests -c Release --no-build

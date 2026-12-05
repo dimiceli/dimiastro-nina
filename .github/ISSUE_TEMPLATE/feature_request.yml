@@ -1,0 +1,11 @@
+name: Feature request
+description: An idea to make the plugin more useful
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you would like to do
+      description: Your imaging workflow and what is missing or tedious today.
+    validations:
+      required: true

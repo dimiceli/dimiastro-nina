@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as expected in the plugin
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got instead.
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin version
+      description: N.I.N.A. → Plugins → Installed → dimiastro
+      placeholder: 0.2.1
+    validations:
+      required: true
+  - type: input
+    id: nina
+    attributes:
+      label: N.I.N.A. version
+      description: Help → About
+      placeholder: 3.2.0.9001
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log excerpt
+      description: >-
+        Lines mentioning dimiastro in %LOCALAPPDATA%\NINA\Logs (the plugin never logs your API key).
+        Remove anything you do not want to make public.
+      render: text

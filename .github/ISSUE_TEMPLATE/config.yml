@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question about dimiastro.com (the website)
+    url: mailto:contact@dimiceli.dev
+    about: Planning, accounts, catalogue or anything outside the N.I.N.A. plugin.
+  - name: Security issue
+    url: https://github.com/dimiceli/dimiastro-nina/security/advisories/new
+    about: Report it privately, never in a public issue.

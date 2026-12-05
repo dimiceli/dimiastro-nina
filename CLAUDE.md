@@ -33,6 +33,19 @@ the plugin or in dimiastro's export, never in stored data.
   sequence. Template files are only read. Panel guesses and names: `Sequencing/PanelChoice.cs` (tested).
 - Test without hardware: N.I.N.A.'s simulated devices; dimiastro locally at http://localhost:8420 (API) or production.
 
+## GitHub, CI, releases
+
+- Public repo **github.com/dimiceli/dimiastro-nina** (commits as `Bruno Di Miceli <3852660+dimiceli@users.noreply.github.com>`,
+  never the personal Gmail). CI (`.github/workflows/ci.yml`, windows-latest): `dotnet format whitespace
+  --verify-no-changes`, build with warnings as errors (`CI=true` → `Directory.Build.props`), tests. Keep it green.
+- Release = SemVer tag `vX.Y.Z` (annotated) on a commit where `AssemblyFileVersion` is `X.Y.Z.0` and CHANGELOG.md
+  (Keep a Changelog) has `## [X.Y.Z]`. `release.yml` builds, tests, publishes the zip (manual install, layout
+  `dimiastro/Dimiastro.Nina.dll` + LICENSE + `packaging/README.txt`), the DLL (N.I.N.A. plugin manager, manifest
+  `Installer.Type` DLL), `manifest.json` (isbeorn's CreateManifest.ps1, pinned commit) and SHA256SUMS.txt.
+- Then: copy the release zip to dimiastro's `front/public/downloads/` + bump `lib/ninaPlugin.ts`, and PR the manifest to
+  isbeorn/nina.plugin.manifests (`manifests/d/dimiastro/<N.I.N.A. version>/<X.Y.Z.0>/manifest.json`).
+- Listing screenshots: `docs/panel.png`, `docs/framing.png` (from the demo video; the home place name is blurred).
+
 ## Conventions
 
 - Template: isbeorn/nina.plugin.template (MEF exports: `IPluginManifest`, `IDockableVM`, `ResourceDictionary`).
