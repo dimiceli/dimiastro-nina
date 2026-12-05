@@ -27,6 +27,10 @@ the plugin or in dimiastro's export, never in stored data.
   (`InternalsVisibleTo`, platform) live in `Properties/AssemblyInfo.cs`.
 - Framing: `Framing/FramingSender.cs` mirrors N.I.N.A.'s Sky Atlas (ChangeTab, panels/overlap, `SetCoordinates` with
   `RotationPositionAngle`); source of truth = N.I.N.A.'s `release/3.2.x` branch on GitHub (isbeorn/nina).
+- Sequence templates (v0.2): `Sequencing/SequencerBridge.cs` reads a template with N.I.N.A.'s own `SequenceJsonConverter`
+  (its factory reached through `SequenceMediator`'s private `sequenceNavigation`, the only reflection besides
+  `Sequence2VM.SavePath`), fills each `IDeepSkyObjectContainer` (center or chosen panel, PA) and sets it as the advanced
+  sequence. Template files are only read. Panel guesses and names: `Sequencing/PanelChoice.cs` (tested).
 - Test without hardware: N.I.N.A.'s simulated devices; dimiastro locally at http://localhost:8420 (API) or production.
 
 ## Conventions

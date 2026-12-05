@@ -11,6 +11,41 @@
                 <Button DockPanel.Dock="Right" Padding="8,2" Command="{Binding RefreshCommand}" Content="Refresh" ToolTip="Reload the list from dimiastro.com" />
                 <TextBlock VerticalAlignment="Center" Opacity="0.7" Text="{Binding Site}" TextTrimming="CharacterEllipsis" />
             </DockPanel>
+            <!--  a target poured into a sequence template: one panel choice per target of the template  -->
+            <Border DockPanel.Dock="Top" Margin="0,0,0,8" Padding="6" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                Visibility="{Binding IsPlanning, Converter={StaticResource Dimiastro.Nina_BoolToVisibility}}">
+                <StackPanel>
+                    <TextBlock FontWeight="Bold" Text="{Binding PlanTitle}" TextTrimming="CharacterEllipsis" />
+                    <DockPanel Margin="0,4,0,0">
+                        <Button DockPanel.Dock="Right" Margin="6,0,0,0" Padding="8,2" Command="{Binding ChooseTemplateCommand}" Content="Template…"
+                            ToolTip="Choose a N.I.N.A. sequence (or target) template saved as JSON" />
+                        <TextBlock VerticalAlignment="Center" Opacity="0.8" Text="{Binding Plan.TemplateFile, FallbackValue='No template chosen'}" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                    <StackPanel Visibility="{Binding HasPlan, Converter={StaticResource Dimiastro.Nina_BoolToVisibility}}">
+                        <TextBlock Margin="0,6,0,2" Opacity="0.8" Text="{Binding Plan.Summary}" TextWrapping="Wrap" />
+                        <ItemsControl ItemsSource="{Binding Plan.Slots}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,2">
+                                        <ComboBox DockPanel.Dock="Right" MinWidth="150" Margin="6,0,0,0" ItemsSource="{Binding Panels}" SelectedItem="{Binding Selected}"
+                                            IsEnabled="{Binding DataContext.Plan.IsMosaic, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                                        <TextBlock VerticalAlignment="Center" Text="{Binding TemplateName}" TextTrimming="CharacterEllipsis" ToolTip="{Binding TemplateName}" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Margin="0,4,0,0" Foreground="Orange" Text="{Binding Plan.UnusedPanels}" TextWrapping="Wrap"
+                            Visibility="{Binding Plan.HasUnusedPanels, Converter={StaticResource Dimiastro.Nina_BoolToVisibility}}" />
+                    </StackPanel>
+                    <TextBlock Margin="0,4,0,0" Foreground="Orange" Text="{Binding PlanMessage}" TextWrapping="Wrap"
+                        Visibility="{Binding HasPlanMessage, Converter={StaticResource Dimiastro.Nina_BoolToVisibility}}" />
+                    <StackPanel Margin="0,6,0,0" HorizontalAlignment="Right" Orientation="Horizontal">
+                        <Button Padding="8,2" Command="{Binding CancelPlanCommand}" Content="Cancel" />
+                        <Button Margin="6,0,0,0" Padding="8,2" Command="{Binding OpenSequenceCommand}" Content="Open in sequencer"
+                            ToolTip="Replace the advanced sequence with this template, its targets set to this target or its panels" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
             <TextBlock DockPanel.Dock="Top" Margin="0,10" HorizontalAlignment="Center" Text="{Binding Message}" TextAlignment="Center" TextWrapping="Wrap"
                 Visibility="{Binding HasMessage, Converter={StaticResource Dimiastro.Nina_BoolToVisibility}}" />
             <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
@@ -19,9 +54,12 @@
                         <DataTemplate>
                             <Border Margin="0,0,0,4" Padding="6,4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
                                 <DockPanel>
-                                    <Button DockPanel.Dock="Right" Margin="6,0,0,0" Padding="8,2" VerticalAlignment="Center"
-                                        Command="{Binding FrameCommand}" CommandParameter="{Binding}" Content="Frame"
-                                        ToolTip="Open in the framing assistant with this center, rotation and mosaic" />
+                                    <StackPanel DockPanel.Dock="Right" Margin="6,0,0,0" VerticalAlignment="Center">
+                                        <Button Padding="8,2" Command="{Binding FrameCommand}" CommandParameter="{Binding}" Content="Frame"
+                                            ToolTip="Open in the framing assistant with this center, rotation and mosaic" />
+                                        <Button Margin="0,4,0,0" Padding="8,2" Command="{Binding SequenceCommand}" CommandParameter="{Binding}" Content="Sequence…"
+                                            ToolTip="Use a sequence template of yours, its targets set to this target (or to the panels of its mosaic)" />
+                                    </StackPanel>
                                     <StackPanel>
                                         <TextBlock FontWeight="Bold" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
                                         <TextBlock Opacity="0.8" Text="{Binding Tonight}" TextWrapping="Wrap" />

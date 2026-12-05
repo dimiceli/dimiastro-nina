@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Input;
 using Dimiastro.Nina.Api;
 using Dimiastro.Nina.Framing;
 using System;
@@ -6,9 +7,10 @@ using System.Globalization;
 namespace Dimiastro.Nina.Dockables;
 
 /// <summary>One row of the panel: a target of the account's list, worded for display.</summary>
-public sealed class TargetItem(Target target, CommunityToolkit.Mvvm.Input.IRelayCommand frameCommand, string? profileMismatch) {
+public sealed class TargetItem(Target target, IRelayCommand frameCommand, IRelayCommand sequenceCommand, string? profileMismatch) {
     public Target Target { get; } = target;
-    public CommunityToolkit.Mvvm.Input.IRelayCommand FrameCommand { get; } = frameCommand;
+    public IRelayCommand FrameCommand { get; } = frameCommand;
+    public IRelayCommand SequenceCommand { get; } = sequenceCommand;
 
     public string Title => FramingSender.DisplayName(Target);
 
